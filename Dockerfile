@@ -15,7 +15,13 @@ WORKDIR /app
 
 # Python deps first (cached layer — rebuilds only when requirements change),
 # then Chromium + its system libraries in the same layer cleanup pass.
-COPY requirements.txt .
+# Playwright se pehle libatomic1 install karo
+# Playwright se pehle libatomic1 install karo
+# Playwright se pehle libatomic1 install karo
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Ab Playwright install karo
 RUN pip install --no-cache-dir -r requirements.txt \
     && playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/* /root/.cache
