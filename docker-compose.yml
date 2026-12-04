@@ -6,7 +6,8 @@ services:
         SELLBIRD_UID: ${SELLBIRD_UID:-${HARVEY_UID:-1000}}
         SELLBIRD_GID: ${SELLBIRD_GID:-${HARVEY_GID:-1000}}
     # Supported on native Linux. Keep the dashboard's loopback-only bind.
-    network_mode: host
+    ports:
+  - "8000:8000"
     command: ["dashboard"]
     volumes:
       # Mount the checkout directory, not individual config files: setup and
