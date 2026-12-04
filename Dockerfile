@@ -16,10 +16,10 @@ WORKDIR /app
 # Python deps first (cached layer — rebuilds only when requirements change),
 # then Chromium + its system libraries in the same layer cleanup pass.
 # Playwright se pehle libatomic1 install karo
-# Playwright se pehle libatomic1 install karo
-# Playwright se pehle libatomic1 install karo
 RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
     && rm -rf /var/lib/apt/lists/*
+# Yeh line add karo taaki file container ke andar copy ho jaye
+COPY requirements.txt .
 
 # Ab Playwright install karo
 RUN pip install --no-cache-dir -r requirements.txt \
